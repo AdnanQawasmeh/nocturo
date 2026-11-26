@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOCTURO Brand Kit</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .bk { max-width: 1160px; margin: 0 auto; padding: 120px 24px 80px; }
+    .bk section { margin-bottom: 90px; }
+    .eyebrow { font-size: 12px; letter-spacing: .25em; text-transform: uppercase; color: var(--aurora); font-weight: 800; margin-bottom: 14px; }
+    .bk h1 { font-family: var(--font-display); font-size: clamp(44px, 7vw, 96px); line-height: .95; letter-spacing: -.03em; margin-bottom: 24px; }
+    .bk h2 { font-family: var(--font-display); font-size: 32px; margin-bottom: 10px; }
+    .lead { color: var(--mist); font-size: 18px; line-height: 1.6; max-width: 680px; }
+    .sub { color: var(--mist); margin-bottom: 30px; max-width: 640px; line-height: 1.6; }
+    .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    .logos { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; }
+    .tile { border-radius: 16px; border: 1px solid var(--line); min-height: 240px; display: grid; place-items: center; position: relative; overflow: hidden; }
+    .tile small { position: absolute; left: 16px; bottom: 14px; font-size: 12px; color: var(--mist); letter-spacing: .08em; }
+    .tile.dark { background: var(--surface); }
+    .tile.light { background: var(--ivory); color: var(--night); }
+    .tile.light small { color: #6b6878; }
+    .tile.grad { background: var(--grad); }
+
+    .colors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .sw { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); cursor: pointer; transition: transform .2s; }
+    .sw:hover { transform: translateY(-4px); }
+    .sw .c { height: 140px; }
+    .sw .t { padding: 14px 16px; font-size: 13px; color: var(--mist); line-height: 1.6; }
+    .sw .t b { display: block; color: var(--ivory); font-size: 15px; }
+    .sw.wide { grid-column: span 2; }
+
+    .type { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .type .card-t { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 32px; }
+    .type .big { font-size: 96px; line-height: 1; margin: 14px 0; }
+    .scale > div { display: flex; align-items: baseline; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .scale span { width: 90px; color: var(--mist); font-size: 12px; flex: 0 0 auto; }
+
+    .comp { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .comp .box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .tag { padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; background: rgba(124,92,255,.15); color: #b9a8ff; border: 1px solid rgba(124,92,255,.4); }
+    .tag.e { background: rgba(255,106,61,.12); color: #ffa585; border-color: rgba(255,106,61,.4); }
+    .tag.m { background: rgba(62,230,168,.12); color: var(--mint); border-color: rgba(62,230,168,.4); }
+
+    .voice { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .voice div { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
+    .voice h3 { font-family: var(--font-display); font-size: 18px; margin-bottom: 8px; }
+    .voice p { color: var(--mist); line-height: 1.6; font-size: 15px; }
+    .voice em { display: block; margin-top: 14px; color: var(--ivory); font-style: normal; border-left: 3px solid var(--ember); padding-left: 12px; }
+
+    .posters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .poster-ex { aspect-ratio: 2/3; border-radius: 12px; overflow: hidden; position: relative; }
+    .poster-ex img { width: 100%; height: 100%; object-fit: cover; }
+    .poster-ex::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(7,7,13,.95), transparent 55%); }
+    .poster-ex div { position: absolute; z-index: 2; left: 16px; right: 16px; bottom: 16px; }
+    .poster-ex .o { font-family: var(--font-display); font-size: 10px; letter-spacing: .15em; }
+    .poster-ex h4 { font-family: var(--font-display); font-size: 22px; line-height: 1.05; margin-top: 6px; }
+
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--ivory); color: var(--night); padding: 10px 18px; border-radius: 8px; font-weight: 800; transition: transform .3s; z-index: 99; }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 760px) {
+      .logos, .type, .comp, .voice { grid-template-columns: 1fr; }
+      .colors, .posters { grid-template-columns: 1fr 1fr; }
+      .type .big { font-size: 64px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav solid">
+    <a href="index.html" class="logo">
+      <svg viewBox="0 0 40 40"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#ff6a3d"/></linearGradient></defs><path d="M20 3a17 17 0 1 0 12 29A13 13 0 0 1 20 3z" fill="url(#lg1)"/><path d="M17 14l10 6-10 6z" fill="#fff"/></svg>
+      <span>NOCTURO</span>
+    </a>
+    <ul><li><a href="index.html">← Back to App</a></li><li><a href="#" class="active">Brand Kit</a></li></ul>
+  </nav>
+
+  <div class="bk">
+    <section>
+      <div class="eyebrow">Brand Guidelines · v1.0</div>
+      <h1>Cinema<br><span class="grad-text">after dark.</span></h1>
+      <p class="lead">NOCTURO is a streaming home for stories best watched with the lights off. The brand lives between midnight violet and the last ember of a campfire — calm, cinematic, a little mysterious, and always warm.</p>
+    </section>
+
+    <section>
+      <div class="eyebrow">01 — Logo</div>
+      <h2>The Crescent Play</h2>
+      <p class="sub">A crescent moon wrapped around a play button: night and motion in one mark. Use the gradient mark on dark backgrounds, the solid mark on light ones. Keep clear space equal to the play triangle on every side.</p>
+      <div class="logos">
+        <div class="tile dark">
+          <div class="logo" style="font-size:44px;gap:18px">
+            <svg viewBox="0 0 40 40" style="width:64px;height:64px"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#ff6a3d"/></linearGradient></defs><path d="M20 3a17 17 0 1 0 12 29A13 13 0 0 1 20 3z" fill="url(#lg2)"/><path d="M17 14l10 6-10 6z" fill="#fff"/></svg>
+            <span>NOCTURO</span>
+          </div>
+          <small>PRIMARY · ON NIGHT</small>
+        </div>
+        <div class="tile light">
+          <svg viewBox="0 0 40 40" style="width:96px;height:96px"><path d="M20 3a17 17 0 1 0 12 29A13 13 0 0 1 20 3z" fill="#07070d"/><path d="M17 14l10 6-10 6z" fill="#f5f1e8"/></svg>
+          <small>MARK · ON IVORY</small>
+        </div>
+        <div class="tile grad">
+          <svg viewBox="0 0 40 40" style="width:96px;height:96px"><path d="M20 3a17 17 0 1 0 12 29A13 13 0 0 1 20 3z" fill="#fff"/><path d="M17 14l10 6-10 6z" fill="#7c5cff"/></svg>
+          <small style="color:#fff">APP ICON</small>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="eyebrow">02 — Color</div>
+      <h2>The Night Palette</h2>
+      <p class="sub">Click any swatch to copy its hex. Night and Surface carry 80% of every screen; Aurora and Ember are reserved for moments that matter — play, originals, highlights.</p>
+      <div class="colors" id="colors"></div>
+    </section>
+
+    <section>
+      <div class="eyebrow">03 — Typography</div>
+      <h2>Two voices</h2>
+      <p class="sub">Unbounded for titles — wide, bold and cinematic. Manrope for everything you read — clean, friendly and highly legible on any screen.</p>
+      <div class="type">
+        <div class="card-t">
+          <div class="eyebrow" style="color:var(--ember)">Display</div>
+          <div style="font-family:var(--font-display);font-size:28px;font-weight:700">Unbounded</div>
+          <div class="big" style="font-family:var(--font-display);font-weight:800">Aa</div>
+          <div style="color:var(--mist)">Weights 500 · 600 · 700 · 800</div>
+        </div>
+        <div class="card-t">
+          <div class="eyebrow" style="color:var(--ember)">Body</div>
+          <div style="font-size:28px;font-weight:700">Manrope</div>
+          <div class="big" style="font-weight:800">Aa</div>
+          <div style="color:var(--mist)">Weights 400 · 600 · 700 · 800</div>
+        </div>
+      </div>
+      <div class="scale" style="margin-top:24px">
+        <div><span>Hero · 84</span><b style="font-family:var(--font-display);font-size:56px;letter-spacing:-.02em">Iron Requiem</b></div>
+        <div><span>Title · 32</span><b style="font-family:var(--font-display);font-size:32px">Trending Now</b></div>
+        <div><span>Row · 19</span><b style="font-family:var(--font-display);font-size:19px;font-weight:600">NOCTURO Originals</b></div>
+        <div><span>Body · 17</span><span style="width:auto;color:var(--ivory);font-size:17px">A getaway driver takes one last job through a neon city that never sleeps.</span></div>
+        <div><span>Caption · 13</span><span style="width:auto;font-size:13px">97% Match · 2025 · PG-13 · 1h 55m</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="eyebrow">04 — Components</div>
+      <h2>Interface building blocks</h2>
+      <p class="sub">Primary actions are ivory, brand actions use the signature gradient, secondary actions sit on frosted mist.</p>
+      <div class="comp">
+        <div class="box">
+          <button class="btn btn-primary">▶ Play</button>
+          <button class="btn btn-brand">▶ Start Watching</button>
+          <button class="btn btn-ghost">ⓘ More Info</button>
+        </div>
+        <div class="box">
+          <span class="tag">NOCTURO Original</span>
+          <span class="tag e">New Episode</span>
+          <span class="tag m">97% Match</span>
+          <span class="badge" style="margin:0"><b>N</b> Original Series</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="eyebrow">05 — Key Art</div>
+      <h2>Poster system</h2>
+      <p class="sub">Full-bleed imagery, a deep night fade from the bottom, the gradient "Original" overline and the title set in Unbounded.</p>
+      <div class="posters" id="posters"></div>
+    </section>
+
+    <section>
+      <div class="eyebrow">06 — Voice</div>
+      <h2>How we sound</h2>
+      <p class="sub">Like a friend who knows exactly what you should watch tonight.</p>
+      <div class="voice">
+        <div><h3>Atmospheric</h3><p>We set a mood before we sell a feature.</p><em>“Lights off. Story on.”</em></div>
+        <div><h3>Confident</h3><p>Short sentences. No hype words. We let the stories speak.</p><em>“Your next obsession starts here.”</em></div>
+        <div><h3>Warm</h3><p>Night can feel lonely — NOCTURO never does.</p><em>“Stay up with us.”</em></div>
+      </div>
+    </section>
+  </div>
+
+  <footer><div>© 2026 NOCTURO Prototype · Brand Kit v1.0</div><a href="index.html">← Back to App</a></footer>
+  <div class="toast" id="toast">Copied!</div>
+
+  <script src="data.js"></script>
+  <script>
+    const COLORS = [
+      ["Midnight", "#07070D", "Base background", true],
+      ["Aurora Violet", "#7C5CFF", "Primary brand", true],
+      ["Surface", "#12121C", "Cards & panels"],
+      ["Raised", "#1B1B29", "Hover, modals"],
+      ["Ember", "#FF6A3D", "Accent, urgency"],
+      ["Gold", "#FFC65C", "Ratings, awards"],
+      ["Mint", "#3EE6A8", "Match %, success"],
+      ["Ivory", "#F5F1E8", "Primary text"],
+    ];
+    document.getElementById("colors").innerHTML =
+      `<div class="sw wide" data-hex="linear-gradient(120deg, #7C5CFF, #C04CF0, #FF6A3D)"><div class="c" style="background:var(--grad)"></div><div class="t"><b>Signature Gradient</b>Aurora → Orchid → Ember · 120°</div></div>` +
+      COLORS.map(([n, h, u, wide]) => `<div class="sw ${wide ? "wide" : ""}" data-hex="${h}"><div class="c" style="background:${h}"></div><div class="t"><b>${n}</b>${h} · ${u}</div></div>`).join("") +
+      `<div class="sw wide" data-hex="#A3A3BD"><div class="c" style="background:#A3A3BD"></div><div class="t"><b>Mist</b>#A3A3BD · Secondary text</div></div>`;
+    document.querySelectorAll(".sw").forEach((s) => s.onclick = () => {
+      navigator.clipboard?.writeText(s.dataset.hex).catch(() => {});
+      const t = document.getElementById("toast");
+      t.textContent = "Copied " + s.dataset.hex; t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 1500);
+    });
+    document.getElementById("posters").innerHTML = FICTION.slice(0, 4).map((f) =>
+      `<div class="poster-ex"><img src="${f.img.replace("/600/340", "/400/600")}" alt=""><div><div class="o grad-text">NOCTURO ORIGINAL</div><h4>${f.title}</h4><div style="color:var(--mist);font-size:12px;margin-top:6px">${f.genres[0]} · ${f.year}</div></div></div>`).join("");
+  </script>
+</body>
+</html>

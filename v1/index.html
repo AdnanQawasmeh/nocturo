@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOCTURO — Cinema After Dark</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%237c5cff'/><stop offset='1' stop-color='%23ff6a3d'/></linearGradient></defs><path d='M20 3a17 17 0 1 0 12 29A13 13 0 0 1 20 3z' fill='url(%23g)'/><path d='M17 14l10 6-10 6z' fill='%23fff'/></svg>">
+</head>
+<body>
+
+  <!-- Profile picker -->
+  <section class="gate" id="gate">
+    <div class="logo" style="font-size:30px">
+      <svg viewBox="0 0 40 40"><defs><linearGradient id="lg0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#ff6a3d"/></linearGradient></defs><path d="M20 3a17 17 0 1 0 12 29A13 13 0 0 1 20 3z" fill="url(#lg0)"/><path d="M17 14l10 6-10 6z" fill="#fff"/></svg>
+      <span>NOCTURO</span>
+    </div>
+    <h1>Who's watching tonight?</h1>
+    <div class="profiles">
+      <button class="profile" data-name="A"><div class="pic" style="background:linear-gradient(135deg,#7c5cff,#3a2aa8)">A</div>Adnan</button>
+      <button class="profile" data-name="L"><div class="pic" style="background:linear-gradient(135deg,#ff6a3d,#b8321a)">L</div>Layla</button>
+      <button class="profile" data-name="K"><div class="pic" style="background:linear-gradient(135deg,#3ee6a8,#127a5a)">K</div>Kids</button>
+      <button class="profile" data-name="G"><div class="pic" style="background:linear-gradient(135deg,#ffc65c,#b07a10)">G</div>Guest</button>
+    </div>
+  </section>
+
+  <!-- Nav -->
+  <nav class="nav" id="nav">
+    <a href="index.html" class="logo">
+      <svg viewBox="0 0 40 40"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#ff6a3d"/></linearGradient></defs><path d="M20 3a17 17 0 1 0 12 29A13 13 0 0 1 20 3z" fill="url(#lg1)"/><path d="M17 14l10 6-10 6z" fill="#fff"/></svg>
+      <span>NOCTURO</span>
+    </a>
+    <ul>
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#">Series</a></li>
+      <li><a href="#">Films</a></li>
+      <li><a href="#">New &amp; Popular</a></li>
+      <li><a href="#">My Watchlist</a></li>
+      <li><a href="brand.html">Brand Kit ✦</a></li>
+    </ul>
+    <div class="nav-right">
+      <label class="search">🔍<input id="search" placeholder="Titles, genres, moods…"></label>
+      <button class="icon-btn" title="Notifications">🔔</button>
+      <div class="avatar" id="avatar">A</div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <video id="heroVideo" autoplay muted loop playsinline poster=""></video>
+    <div class="hero-content">
+      <div class="badge"><b>N</b> Original Film</div>
+      <h1 id="heroTitle"></h1>
+      <div class="meta" id="heroMeta"></div>
+      <p id="heroDesc"></p>
+      <div class="actions">
+        <button class="btn btn-primary" id="heroPlay">▶ Play</button>
+        <button class="btn btn-ghost" id="heroInfo">ⓘ More Info</button>
+      </div>
+    </div>
+    <div class="hero-side">
+      <button class="mute" id="mute" title="Toggle sound">🔇</button>
+      <div class="age" id="heroAge"></div>
+    </div>
+  </header>
+
+  <main id="rows"></main>
+
+  <footer>
+    <div>
+      <div class="logo" style="font-size:16px;margin-bottom:10px"><span>NOCTURO</span></div>
+      © 2026 NOCTURO Prototype · Cinema after dark. Sample media from Blender Foundation open films &amp; Google sample videos.
+    </div>
+    <div style="display:flex;gap:24px">
+      <a href="brand.html">Brand Kit</a><a href="#">Help Center</a><a href="#">Privacy</a><a href="#">Terms</a>
+    </div>
+  </footer>
+
+  <!-- Detail modal -->
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <div class="modal-media">
+        <button class="close" id="close">✕</button>
+        <video id="modalVideo" autoplay playsinline loop></video>
+        <div class="over">
+          <h2 id="mTitle"></h2>
+          <div class="actions">
+            <button class="btn btn-brand" id="mPlay">▶ Play</button>
+            <button class="btn btn-ghost" id="mList">＋ Watchlist</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div>
+          <div class="meta" id="mMeta"></div>
+          <p id="mDesc"></p>
+        </div>
+        <div class="side" id="mSide"></div>
+      </div>
+      <div class="more">
+        <h3>More Like This</h3>
+        <div class="grid" id="mGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
